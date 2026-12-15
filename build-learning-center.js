@@ -14,7 +14,7 @@ const logo='/images/yulee-hydroseal-logo.webp';
 const business={'@id':'https://hydrosealpavers.com/#business','@type':'Organization',name:'HydroSeal',url:'https://hydrosealpavers.com/',telephone:'+1-904-537-5000',logo:base+logo};
 const heroImages={
  'hub':'/yulee-sealing-pavers-header.png',
- 'yulee-paver-sealing-cost-2027':'/images/yulee-driveway-paver-sealing.webp',
+ 'yulee-paver-sealing-cost-2027':'/driveway-lnk.png',
  'wildlight-new-home-paver-maintenance':'/images/yulee-wildlight-paver-sealing.webp',
  'new-paver-sealing-timing':'/yulee-sealing-pavers-header.png',
  'yulee-paver-sealing-projects':'/driveway-paver-resealed.webp',
