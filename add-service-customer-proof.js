@@ -20,6 +20,28 @@ for (const name of pages) {
   html = html.replace('</head>',css+'\n</head>');
   if ((html.match(/id="yulee-customer-proof-title"/g)||[]).length !== 1) throw new Error(name+': proof section count mismatch');
   for(const reviewer of ['Scott M. · Google','Jane J. · Google','Sophia K. · Google']) if(!html.includes(reviewer)) throw new Error(name+': missing '+reviewer);
+  // Live Google reviews directly below Customer Proof on the three location pages only.
+  if (['wildlight-paver-sealing.html','fernandina-beach-paver-sealing.html','amelia-island-paver-sealing.html'].includes(name)) {
+    const widgetId = 'elfsight-app-6c4e28f8-e9a0-49a8-b07c-0c224e121a67';
+    const loader = 'https://elfsightcdn.com/platform.js';
+    const widgetRe = new RegExp('<div\\b[^>]*class="[^"]*\\b'+widgetId+'\\b[^"]*"[^>]*>\\s*</div>','gi');
+    // Remove the previous dedicated review section, or any standalone instance of this widget.
+    html = html.replace(/<section\b[^>]*aria-label="Recent (?:customer )?reviews"[^>]*>\s*(?:<script\b[^>]*>\s*<\/script>\s*)?<div\b[^>]*class="[^"]*elfsight-app-6c4e28f8-e9a0-49a8-b07c-0c224e121a67[^"]*"[^>]*>\s*<\/div>\s*<\/section>/gi,'');
+    html = html.replace(widgetRe,'');
+    const reviewSection = '<section class="section gallery-embed yulee-location-live-reviews" aria-label="Recent customer reviews"><div class="'+widgetId+'" data-elfsight-app-lazy></div></section>';
+    const proof = /<section\b[^>]*class="yulee-customer-proof"[^>]*>[\s\S]*?<\/section>/i;
+    html = html.replace(proof,m=>m+'\n'+reviewSection);
+    const platformRe = /<script\b[^>]*src=["']https:\/\/elfsightcdn\.com\/platform\.js["'][^>]*>\s*<\/script>/gi;
+    let loaderCount=0;
+    html=html.replace(platformRe,m=>++loaderCount===1?m:'');
+    if(!loaderCount) html=html.replace('</body>','<script src="'+loader+'" async></script>\n</body>');
+    const adjacent = new RegExp('</section>\\s*<section class="section gallery-embed yulee-location-live-reviews"[^>]*>\\s*<div class="'+widgetId+'"');
+    if ((html.match(new RegExp(widgetId,'g'))||[]).length!==1 || !adjacent.test(html) || (html.match(platformRe)||[]).length!==1) throw new Error(name+': Google review widget verification failed');
+    const proofEnd=html.match(proof)[0];
+    if(!html.includes(proofEnd+'\n'+reviewSection)) throw new Error(name+': review widget must follow Customer Proof');
+    console.log(name+': verified one live Google reviews widget immediately below Customer Proof');
+  }
+
   fs.writeFileSync(file,html);
   console.log(name+': verified customer proof cards and Google SVG badges');
 }
