@@ -48,6 +48,11 @@ const css=String.raw`
 .lc-card-copy{display:flex;flex-direction:column;flex:1;padding:24px;min-width:0}
 .lc-card-copy .lc-card-read{font-weight:800;margin-top:auto}
 @media(prefers-reduced-motion:reduce){.lc-card-photo{transition:none}}
+
+.lc-photo-gallery{margin:32px 0 48px;padding:clamp(20px,3.5vw,34px);border-radius:24px;border:1px solid #dce6ed;background:#fff}
+.lc-photo-gallery h2{font-size:clamp(25px,3vw,34px);color:#0b2d4a;margin:10px 0 12px}
+.lc-photo-gallery p{margin:0 0 22px;color:#51677b}
+@media print{.lc-photo-gallery{display:none!important}}
 `;
 fs.mkdirSync(path.join(dir,'learning-center'),{recursive:true});
 fs.writeFileSync(path.join(dir,'learning-center.css'),css);
@@ -72,9 +77,18 @@ const footerStyle=(home.match(/<style id="yulee-standard-footer-style">[\s\S]*?<
 if(!footerMatch||!footerStyle)throw Error('Regular homepage footer or style not found');
 const foot=footerMatch[0].includes('href="'+hub+'"')?footerMatch[0]:footerMatch[0].replace(/<\/nav>/i,'<a href="'+hub+'">Learning Center</a></nav>');
 const footerStyles=footerStyle+'<style id="lc-regular-footer-layout">body.lc .site-footer{font-size:14px;line-height:1.65}body.lc .site-footer nav{margin:0 auto 8px}body.lc .site-footer nav a{font-weight:700}body.lc .site-footer .yulee-footer-copy{font-size:14px}@media print{body.lc .site-footer{display:none!important}}</style>';
+const galleryId='elfsight-app-bfab489f-7fca-4f05-ba5a-d92616b76b26';
+const galleryLoader='<script src="https://elfsightcdn.com/platform.js" async></script>';
+const gallerySection='<section class="lc-photo-gallery" aria-labelledby="lc-gallery-title"><span class="lc-kicker">Real HydroSeal work</span><h2 id="lc-gallery-title">Explore our paver restoration projects</h2><p>Browse our existing project photographs for driveway, pool deck and outdoor paver restoration examples.</p><div class="'+galleryId+'" data-elfsight-app-lazy></div></section>';
+function withGallery(body){
+ if(!body.includes(galleryId))body=body.replace('</main>',gallerySection+'</main>');
+ if(!body.includes('https://elfsightcdn.com/platform.js'))body+=galleryLoader;
+ if((body.match(new RegExp(galleryId,'g'))||[]).length!==1)throw Error('Expected one photo gallery per Learning Center page');
+ return body;
+}
 function page(title,desc,route,graph,body,type='article'){
  const canonical=base+route;
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="'+canonical+'"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/learning-center.css">'+navStyles+footerStyles+'<meta property="og:type" content="'+type+'"><meta property="og:site_name" content="Yulee Paver Sealing by HydroSeal"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+canonical+'"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(title)+'">'+schema({'@context':'https://schema.org','@graph':graph})+'</head><body class="lc yulee-home">'+nav+body+foot+'</body></html>';
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="'+canonical+'"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/learning-center.css">'+navStyles+footerStyles+'<meta property="og:type" content="'+type+'"><meta property="og:site_name" content="Yulee Paver Sealing by HydroSeal"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+canonical+'"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(title)+'">'+schema({'@context':'https://schema.org','@graph':graph})+'</head><body class="lc yulee-home">'+nav+withGallery(body)+foot+'</body></html>';
 }
 function crumb(items){return {'@type':'BreadcrumbList',itemListElement:items.map(([name,route],i)=>({'@type':'ListItem',position:i+1,name,item:base+route}))};}
 const cardPhoto=g=>'<a class="lc-card-photo-link" href="'+url(g)+'" aria-label="'+esc('Read '+g.title)+'"><img class="lc-card-photo" src="'+heroImages[g.slug]+'" alt="" width="640" height="360" loading="lazy" decoding="async"></a>';
@@ -107,6 +121,7 @@ const mapping={
  'faq.html':['new-paver-sealing-timing','paver-sealer-failure-guide','yulee-paver-sealing-cost-2027']
 };
 const resourceStyle='<style id="lc-inline-resources">.lc-inline-resources{box-sizing:border-box;width:min(1180px,calc(100% - 40px));margin:36px auto;padding:28px;border:1px solid #dce6ed;background:#f4f9fc;border-radius:24px}.lc-inline-resources h2{font-size:clamp(23px,3vw,32px);line-height:1.15;color:#0b2d4a;margin:8px 0 16px}.lc-inline-resources .lc-inline-label{font-size:12px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#0f6ea8}.lc-inline-resources ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lc-inline-resources li{background:white;border:1px solid #dce6ed;border-radius:13px;padding:12px}.lc-inline-resources a{color:#0f6ea8;font-weight:800;text-decoration:underline;text-underline-offset:3px}.lc-inline-resources li a{display:block}.lc-inline-resources .lc-inline-all{display:inline-block;margin-top:14px}@media(max-width:700px){.lc-inline-resources ul{grid-template-columns:1fr}.lc-inline-resources{width:calc(100% - 24px);padding:20px}}</style>';
+const areaResourceStyle='<style id="lc-area-resources-style">.lc-inline-resources.lc-area-resources{box-sizing:border-box;width:min(1180px,calc(100% - 40px));margin:36px auto;padding:28px;background:#f4f9fc;border:1px solid #dce6ed;border-radius:24px}.location-article .lc-inline-resources.lc-area-resources{width:100%;margin:0}.lc-inline-resources.lc-area-resources ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 0;padding:0;list-style:none}.lc-inline-resources.lc-area-resources li.lc-inline-card{padding:0;margin:0;min-width:0;overflow:hidden;background:#fff;border:1px solid #dce6ed;border-radius:20px}.lc-inline-resources .lc-inline-card-link{display:flex;flex-direction:column;height:100%;color:#0b2d4a;text-decoration:none!important}.lc-inline-card-link img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:0}.lc-inline-card-copy{display:flex;flex-direction:column;flex:1;padding:20px;min-width:0}.lc-inline-category{font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#0f6ea8}.lc-inline-resources .lc-inline-card-copy h3{font-family:Arial,sans-serif;font-size:clamp(18px,2vw,23px);font-weight:850;line-height:1.2;color:#0b2d4a;margin:10px 0}.lc-inline-resources .lc-inline-card-copy p{font-size:14px;line-height:1.6;color:#51677b;font-weight:400;margin:0 0 16px}.lc-inline-read{display:block;margin-top:auto;color:#0f6ea8;font-size:14px;font-weight:800}.lc-inline-card-link:hover .lc-inline-read{text-decoration:underline}.lc-inline-card-link:focus-visible{outline:3px solid #0f6ea8;outline-offset:-4px}@media(max-width:760px){.lc-inline-resources.lc-area-resources{width:calc(100% - 24px);padding:20px}.lc-inline-resources.lc-area-resources ul{grid-template-columns:1fr}}</style>';
 const oldPages=fs.readdirSync(dir).filter(n=>n.endsWith('.html')&&n!=='learning-center.html');
 for(const name of oldPages){
  const p=path.join(dir,name);let html=fs.readFileSync(p,'utf8');
@@ -124,10 +139,23 @@ for(const name of oldPages){
  html=html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/i,f=>f.includes('href="'+hub+'"')?f:f.replace(/<\/nav>/i,navlink+'</nav>'));
  const slugs=mapping[name];
  if(slugs){
-   const items=slugs.map(s=>{const g=bySlug.get(s);return '<li><a href="'+url(g)+'">'+esc(g.title)+'</a></li>';}).join('');
-   const block='<section class="lc-inline-resources" aria-label="Homeowner guides"><span class="lc-inline-label">HydroSeal Learning Center</span><h2>Helpful homeowner guides</h2><ul>'+items+'</ul><a class="lc-inline-all" href="'+hub+'">Explore all paver maintenance guides →</a></section>';
-   if(!/<\/main>/i.test(html))throw Error(name+': no main for resource links');
-   html=html.replace(/<\/main>/i,block+'</main>').replace(/<\/head>/i,resourceStyle+'</head>');
+   const areaCards=['wildlight-paver-sealing.html','fernandina-beach-paver-sealing.html','amelia-island-paver-sealing.html'].includes(name);
+   const items=slugs.map(s=>{const g=bySlug.get(s);
+     if(!areaCards)return '<li><a href="'+url(g)+'">'+esc(g.title)+'</a></li>';
+     return '<li class="lc-inline-card"><a class="lc-inline-card-link" href="'+url(g)+'"><img src="'+heroImages[g.slug]+'" alt="" width="640" height="360" loading="lazy" decoding="async"><div class="lc-inline-card-copy"><span class="lc-inline-category">'+esc(g.category)+'</span><h3>'+esc(g.title)+'</h3><p>'+esc(g.description)+'</p><span class="lc-inline-read">Read the guide →</span></div></a></li>';
+   }).join('');
+   const block='<section class="lc-inline-resources'+(areaCards?' lc-area-resources':'')+'" aria-label="Homeowner guides"><span class="lc-inline-label">HydroSeal Learning Center</span><h2>Helpful homeowner guides</h2><ul>'+items+'</ul><a class="lc-inline-all" href="'+hub+'">Explore all paver maintenance guides →</a></section>';
+   if(areaCards){
+     const faq=/<section\b[^>]*class="[^"]*\bfaq-section\b[^"]*"[^>]*>/i;
+     if(!faq.test(html))throw Error(name+': FAQ section missing');
+     html=html.replace(faq,m=>block+'\n'+m);
+     if(slugs.length!==3 || (block.match(/class="lc-inline-card"/g)||[]).length!==3)throw Error(name+': expected three guide photo cards');
+     console.log(name+': verified three linked guide image cards immediately above FAQ');
+   }else{
+     if(!/<\/main>/i.test(html))throw Error(name+': no main for resource links');
+     html=html.replace(/<\/main>/i,block+'</main>');
+   }
+   html=html.replace(/<\/head>/i,resourceStyle+(areaCards?areaResourceStyle:'')+'</head>');
  }
  if(!html.includes('href="'+hub+'"'))throw Error(name+': learning center link missing');
  fs.writeFileSync(p,html);
@@ -159,7 +187,7 @@ for(const n of all){
  if(!canonical||canonical[1]!==canonicalOf(n))throw Error(n+': canonical mismatch '+(canonical&&canonical[1]));
  if(/service-areas\.html|del-webb-wildlight-paver-sealing\.html/.test(html))throw Error(n+': deleted URL reference');
  for(const m of html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi))JSON.parse(m[1]);
- if(n==='learning-center.html'||n.startsWith('learning-center/')){const key=n==='learning-center.html'?'hub':n.slice('learning-center/'.length,-5);if(!html.includes(heroPhoto(key))||!html.includes(foot)||!html.includes(footerStyle)||html.includes('class="lc-footer"'))throw Error(n+': photo hero or regular footer missing');if(!html.includes('class="y-home-header"')||!html.includes('id="yHomeMenu"')||!html.includes('href="/#calculator"')||html.includes('class="lc-header"'))throw Error(n+': regular navigation missing');}
+ if(n==='learning-center.html'||n.startsWith('learning-center/')){if((html.match(new RegExp(galleryId,'g'))||[]).length!==1||(html.match(/https:\/\/elfsightcdn\.com\/platform\.js/g)||[]).length!==1)throw Error(n+': gallery or loader count mismatch');const key=n==='learning-center.html'?'hub':n.slice('learning-center/'.length,-5);if(!html.includes(heroPhoto(key))||!html.includes(foot)||!html.includes(footerStyle)||html.includes('class="lc-footer"'))throw Error(n+': photo hero or regular footer missing');if(!html.includes('class="y-home-header"')||!html.includes('id="yHomeMenu"')||!html.includes('href="/#calculator"')||html.includes('class="lc-header"'))throw Error(n+': regular navigation missing');}
  if(n==='learning-center.html'){for(const g of guides){if(!html.includes(cardPhoto(g)))throw Error(g.slug+': missing matching card image');}if((html.match(/class="lc-card-photo"/g)||[]).length!==guides.length)throw Error('Unexpected card photo count');console.log('Verified '+guides.length+' Learning Center card images match article heroes.');}
  if(n.startsWith('learning-center/')){
    for(const m of html.matchAll(/href="(\/learning-center\/[^"#?]+)"/g))if(!fs.existsSync(path.join(dir,m[1].slice(1))))throw Error(n+': broken guide link '+m[1]);
