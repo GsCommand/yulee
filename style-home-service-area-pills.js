@@ -36,7 +36,7 @@ if (!oldSection.includes('<h2>Yulee neighborhoods and Nassau County areas we ser
   throw new Error('Expected service-area H2 was not found.');
 }
 
-const newSection = `<section id="areas" class="section home-service-area-section"><div class="section-heading"><p class="eyebrow">Service area</p><h2>Yulee neighborhoods and Nassau County areas we serve</h2><p>HydroSeal provides paver sealing services Yulee FL homeowners can use throughout Yulee and nearby Nassau County communities.</p></div><div class="home-area-pill-row" aria-label="HydroSeal service areas"><a class="home-area-pill" href="/wildlight-paver-sealing.html">Wildlight</a><span class="home-area-pill">Amelia Concourse</span><span class="home-area-pill">Timber Creek</span><span class="home-area-pill">Heron Isles</span><span class="home-area-pill">Plummer Creek</span><a class="home-area-pill" href="/fernandina-beach-paver-sealing.html">Fernandina Beach</a><a class="home-area-pill" href="/amelia-island-paver-sealing.html">Amelia Island</a><span class="home-area-pill">Callahan</span><a class="home-area-pill" href="/service-areas.html">Nassau County</a></div></section>`;
+const newSection = `<section id="areas" class="section home-service-area-section"><div class="section-heading"><p class="eyebrow">Service area</p><h2>Yulee neighborhoods and Nassau County areas we serve</h2><p>HydroSeal provides paver sealing services Yulee FL homeowners can use throughout Yulee and nearby Nassau County communities.</p></div><div class="home-area-pill-row" aria-label="HydroSeal service areas"><a class="home-area-pill" href="/wildlight-paver-sealing.html">Wildlight</a><span class="home-area-pill">Amelia Concourse</span><span class="home-area-pill">Timber Creek</span><span class="home-area-pill">Heron Isles</span><span class="home-area-pill">Plummer Creek</span><a class="home-area-pill" href="/fernandina-beach-paver-sealing.html">Fernandina Beach</a><a class="home-area-pill" href="/amelia-island-paver-sealing.html">Amelia Island</a><span class="home-area-pill">Callahan</span></div></section>`;
 
 html = html.slice(0, start) + newSection + html.slice(end + '</section>'.length);
 
@@ -80,7 +80,6 @@ for (const required of [
   'href="/wildlight-paver-sealing.html">Wildlight</a>',
   'href="/fernandina-beach-paver-sealing.html">Fernandina Beach</a>',
   'href="/amelia-island-paver-sealing.html">Amelia Island</a>',
-  'href="/service-areas.html">Nassau County</a>'
 ]) {
   if (!html.includes(required)) throw new Error(`Expected linked service-area pill is missing: ${required}`);
 }

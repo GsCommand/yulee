@@ -16,9 +16,7 @@ const pageImage = {
   'index.html': LOCAL.wildlight,
   'yulee-driveway-paver-sealing.html': LOCAL.wildlight,
   'wildlight-paver-sealing.html': LOCAL.wildlight,
-  'del-webb-wildlight-paver-sealing.html': LOCAL.wildlight,
   'fernandina-beach-paver-sealing.html': LOCAL.driveway,
-  'service-areas.html': LOCAL.wildlight
 };
 
 const trustMarkup = `<section class="section cert-section yulee-trust-section" aria-label="HydroSeal credentials"><div class="section-inner"><div class="content-grid three"><div class="content-card"><h3>Licensed &amp; Insured</h3><p>HydroSeal is licensed and insured for professional exterior surface work.</p></div><div class="content-card"><h3>Trident Master Certified</h3><p>HydroSeal is a Trident Master Certified paver sealing applicator.</p></div><div class="content-card"><h3>2-Year Warranty</h3><p>Qualifying sealing projects include HydroSeal's written two-year workmanship and adhesion warranty.</p></div></div></div></section>`;

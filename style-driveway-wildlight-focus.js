@@ -42,7 +42,6 @@ const protectedText = [
   'Wildlight Driveway Paver Cleaning and Sealing',
   'Del Webb Wildlight Paver Sealing',
   '/wildlight-paver-sealing.html',
-  '/del-webb-wildlight-paver-sealing.html'
 ];
 for (const item of protectedText) {
   if (!html.includes(item)) throw new Error(`Protected Wildlight content missing after styling: ${item}`);

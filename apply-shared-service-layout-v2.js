@@ -7,7 +7,6 @@ const targets = [
   'yulee-pool-deck-paver-sealing.html',
   'yulee-travertine-sealing.html',
   'wildlight-paver-sealing.html',
-  'del-webb-wildlight-paver-sealing.html',
   'fernandina-beach-paver-sealing.html',
   'amelia-island-paver-sealing.html',
   'pressure-washing.html',
@@ -36,7 +35,7 @@ function headerMarkup() {
         <a href="/yulee-travertine-sealing.html">Travertine Sealing<small>Natural-stone specific care</small></a>
       </div></div>
       <div class="ys-group"><button class="ys-parent" type="button" aria-expanded="false">Service Areas</button><div class="ys-mega">
-        <a href="/service-areas.html">Yulee &amp; Nassau County</a><a href="/wildlight-paver-sealing.html">Wildlight</a><a href="/del-webb-wildlight-paver-sealing.html">Del Webb Wildlight</a><a href="/fernandina-beach-paver-sealing.html">Fernandina Beach</a><a href="/amelia-island-paver-sealing.html">Amelia Island</a>
+        <a href="/wildlight-paver-sealing.html">Wildlight</a><a href="/fernandina-beach-paver-sealing.html">Fernandina Beach</a><a href="/amelia-island-paver-sealing.html">Amelia Island</a>
       </div></div>
       <div class="ys-group"><button class="ys-parent" type="button" aria-expanded="false">Pressure Washing</button><div class="ys-mega">
         <a href="/pressure-washing.html">Pressure Washing</a><a href="/yulee-house-washing.html">House Washing</a><a href="/yulee-roof-washing.html">Roof Washing</a>

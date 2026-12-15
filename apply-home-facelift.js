@@ -48,9 +48,9 @@ const header = `
           <div class="y-home-group">
             <button class="y-home-parent" type="button" aria-expanded="false">Service Areas</button>
             <div class="y-home-mega">
-              <a href="/service-areas.html">Yulee &amp; Nassau County</a>
+              
               <a href="/wildlight-paver-sealing.html">Wildlight</a>
-              <a href="/del-webb-wildlight-paver-sealing.html">Del Webb Wildlight</a>
+              
               <a href="/fernandina-beach-paver-sealing.html">Fernandina Beach</a>
               <a href="/amelia-island-paver-sealing.html">Amelia Island</a>
             </div>

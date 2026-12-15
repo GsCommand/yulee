@@ -114,9 +114,7 @@ const targetAdds = {
   'yulee-roof-washing.html': ['roofPressure','roofSafe','roofCleaningVsWashing'],
   'yulee-house-washing.html': ['stuccoSafe','plants','softLast'],
   'pressure-washing.html': ['pressureVsSoft','pressureOften'],
-  'wildlight-paver-sealing.html': ['newTiming','newWildlight','builder','whitePowder','localWildlight','irrigationEffect'],
-  'del-webb-wildlight-paver-sealing.html': ['newTiming','builder','localDelWebb','combineNew'],
-  'service-areas.html': ['localWildlight','localDelWebb','localTributary','localHeadwaters','combineAreas','warranty'],
+  'wildlight-paver-sealing.html': ['newTiming','newWildlight','builder','whitePowder','localWildlight','irrigationEffect','localDelWebb'],
 };
 
 const answerEnhancements = {
@@ -268,7 +266,7 @@ return `<header class="ys-header"><nav class="ys-nav ys-shell" aria-label="Prima
 <button class="ys-toggle" type="button" aria-expanded="false" aria-controls="ysMenu" aria-label="Open menu">☰</button>
 <div class="ys-menu" id="ysMenu">
 <div class="ys-group ys-group--paver"><button class="ys-parent" type="button" aria-expanded="false">Paver Sealing</button><div class="ys-mega"><a href="/yulee-driveway-paver-sealing.html">Driveway Paver Sealing<small>Clean, resand, and protect</small></a><a href="/yulee-pool-deck-paver-sealing.html">Pool Deck Sealing<small>Moisture-aware preparation</small></a><a href="/yulee-travertine-sealing.html">Travertine Sealing<small>Natural-stone specific care</small></a></div></div>
-<div class="ys-group"><button class="ys-parent" type="button" aria-expanded="false">Service Areas</button><div class="ys-mega"><a href="/service-areas.html">Yulee &amp; Nassau County</a><a href="/wildlight-paver-sealing.html">Wildlight</a><a href="/del-webb-wildlight-paver-sealing.html">Del Webb Wildlight</a><a href="/fernandina-beach-paver-sealing.html">Fernandina Beach</a><a href="/amelia-island-paver-sealing.html">Amelia Island</a></div></div>
+<div class="ys-group"><button class="ys-parent" type="button" aria-expanded="false">Service Areas</button><div class="ys-mega"><a href="/wildlight-paver-sealing.html">Wildlight</a><a href="/fernandina-beach-paver-sealing.html">Fernandina Beach</a><a href="/amelia-island-paver-sealing.html">Amelia Island</a></div></div>
 <div class="ys-group"><button class="ys-parent" type="button" aria-expanded="false">Pressure Washing</button><div class="ys-mega"><a href="/pressure-washing.html">Pressure Washing</a><a href="/yulee-house-washing.html">House Washing</a><a href="/yulee-roof-washing.html">Roof Washing</a></div></div>
 <div class="ys-group"><button class="ys-parent" type="button" aria-expanded="false">About</button><div class="ys-mega"><a href="/about.html">About HydroSeal</a><a href="/faq.html">FAQ</a><a href="/#calculator">Pricing Calculator</a><a href="/warranty.html">2-Year Warranty</a></div></div>
 </div><a class="ys-call" href="tel:+19045375000">Call 904.537.5000</a><a class="ys-quote" href="/#calculator">Get a Quote</a></nav></header>

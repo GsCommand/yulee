@@ -14,7 +14,6 @@ const links = [
   ['/pressure-washing.html', 'Pressure Washing'],
   ['/yulee-house-washing.html', 'House Washing'],
   ['/yulee-roof-washing.html', 'Roof Washing'],
-  ['/service-areas.html', 'Service Areas'],
 ];
 
 const footerLinks = links.map(([href, label], i) => {
