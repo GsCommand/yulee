@@ -103,8 +103,9 @@ for(const file of files){
   const link='<a href="'+route+'">Paver Stripping &amp; Restoration</a>';
   let result=m;
   if(!result.includes('href="'+route+'"'))result=result.replace('</nav>','<span aria-hidden="true"> · </span>'+link+'</nav>');
-  const identity='<div class="hs-business-identity">YuleePaverSealing.com is a local service website operated by <a href="https://hydrosealpavers.com/">HydroSeal Paver Sealing &amp; Protection Specialists</a>, serving Northeast Florida homeowners. No separate local storefront is represented.<div class="hs-business-links"><a href="/about.html">About HydroSeal</a><a href="/warranty.html">Written warranty</a><a href="https://share.google/4ddHhmrSn3woAYR6h" target="_blank" rel="noopener noreferrer">Google customer reviews</a><a href="https://www.tridentprotects.com/masterlocator" target="_blank" rel="noopener noreferrer">Trident contractor locator</a></div></div>';
-  footerCount++;return result.replace('</footer>',identity+'</footer>');
+  const resources='<div class="hs-business-identity"><div class="hs-business-links"><a href="https://www.tridentprotects.com/masterlocator" target="_blank" rel="noopener noreferrer">Trident Contractor Locator</a><span aria-hidden="true">·</span><a href="/sitemap.xml">Sitemap</a></div></div>';
+  const identity=name==='about.html'?'<p class="hs-business-identity">YuleePaverSealing.com is a local service website operated by <a href="https://hydrosealpavers.com/">HydroSeal Paver Sealing &amp; Protection Specialists</a>, serving Northeast Florida homeowners.</p>':'';
+  footerCount++;return result.replace('</footer>',identity+resources+'</footer>');
  });
  if(name==='yulee-house-washing.html'){
   const obj={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':origin+'/'+name+'#webpage',url:origin+'/'+name,name:'Yulee House Washing | Soft Washing for Exterior Surfaces',mainEntity:{'@id':origin+'/'+name+'#service'},isPartOf:{'@id':origin+'/#website'}},{'@type':'Service','@id':origin+'/'+name+'#service',name:'House washing and soft washing in Yulee, Florida',serviceType:'Residential exterior soft washing',provider:{'@id':businessId},areaServed,url:origin+'/'+name}]};
@@ -114,5 +115,5 @@ for(const file of files){
  fs.writeFileSync(file,html);
 }
 const llms=path.join(dir,'llms.txt');let l=fs.readFileSync(llms,'utf8');l=l.replace('## Communities','- [Paver stripping and failed-sealer restoration]('+origin+route+'): Inspection, coating removal and compatible resealing for Nassau County homeowners.\n\n## Communities');fs.writeFileSync(llms,l);
-console.log('Local growth phase: published restoration service with calculator, '+faqs.length+' visible FAQs and Service schema; '+headingCount+' natural headings; '+priceCount+' static pricing tables; '+serviceLinks+' contextual restoration links; '+navCount+' navigation menus; '+footerCount+' transparent business footers; added house-washing Service schema.');
+console.log('Local growth phase: published restoration service with calculator, '+faqs.length+' visible FAQs and Service schema; '+headingCount+' natural headings; '+priceCount+' static pricing tables; '+serviceLinks+' contextual restoration links; '+navCount+' navigation menus; '+footerCount+' simplified resource footers (business identification on About only); added house-washing Service schema.');
 if(priceCount!==4||headingCount<8||footerCount!==files.length||navCount!==files.length)throw Error('Local growth phase verification incomplete');
