@@ -12,8 +12,12 @@ const entries=[
  {key:'tributary',name:'Tributary',type:'Place',parent:'yulee',description:'New-home and established paver care, including moisture checks and ongoing surface maintenance.',internal:'/learning-center/yulee-paver-maintenance-calendar.html',label:'Annual paver maintenance guide',sources:[['Tributary HOA','https://www.tributarylivinghoa.com/']]},
  {key:'fernandina-beach',name:'Fernandina Beach',type:'City',parent:'county',description:'Coastal driveway paver cleaning, joint-sand replacement and restoration of worn or previously sealed surfaces.',internal:'/fernandina-beach-paver-sealing.html',label:'Fernandina Beach paver sealing',sources:[['City of Fernandina Beach','https://www.fbfl.us/54/Community']]},
  {key:'amelia-island',name:'Amelia Island',type:'Place',parent:'county',description:'Pool deck pavers, travertine, patios and natural stone protection matched to coastal conditions.',internal:'/amelia-island-paver-sealing.html',label:'Amelia Island paver sealing',sources:[['Amelia Island visitor information','https://www.ameliaisland.com/faqs/']]},
- {key:'callahan',name:'Callahan',type:'City',parent:'county',description:'Residential paver cleaning and maintenance for suitable projects in western Nassau County.',internal:'/learning-center/yulee-paver-sealing-cost-2027.html',label:'Paver sealing cost guide',sources:[['Nassau County community overview','https://www.nassauflorida.com/living-here/community-overview/']]}
+ {key:'callahan',name:'Callahan',type:'City',parent:'county',description:'Residential paver cleaning and maintenance for suitable projects in western Nassau County.',internal:'/learning-center/yulee-paver-sealing-cost-2027.html',label:'Paver sealing cost guide',sources:[['Town of Callahan official website','https://www.townofcallahan-fl.gov/']]}
 ];
+const photos={"wildlight":"/images/yulee-wildlight-paver-sealing.webp","del-webb-wildlight":"/yulee-sealing-pavers-header.png","amelia-concourse":"/driveway-paver-resealed.webp","heron-isles":"/driveway-lnk.png","plummer-creek":"/yulee-paver-pool-deck-sealing.jpg","tributary":"/yulee-paver-pool-sealing.jpeg","fernandina-beach":"/yulee-paver-resealing.webp","amelia-island":"/yulee-sealing-travertine.jpeg","callahan":"/yulee-pool-sealing.png"};
+const crypto=require('crypto');
+const hashes=entries.map(c=>crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,photos[c.key].slice(1)))).digest('hex'));
+if(new Set(hashes).size!==entries.length)throw Error('Community directory has duplicated photo content');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const id=k=>base+'#place-'+k;
 const county={'@type':'AdministrativeArea','@id':id('county'),name:'Nassau County, Florida',containedInPlace:{'@type':'State',name:'Florida',containedInPlace:{'@type':'Country',name:'United States'}}};
@@ -25,8 +29,8 @@ const service={'@type':'Service','@id':base+'#paver-sealing-service',name:'Resid
 let html=fs.readFileSync(file,'utf8');
 const old=html.match(/<section id="areas" class="section home-service-area-section">[\s\S]*?<\/section>/);
 if(!old)throw Error('Expected homepage area section missing');
-const cards=entries.map(c=>'<article class="community-directory-card"><h3>'+esc(c.name)+'</h3><p>'+esc(c.description)+'</p><a class="community-directory-service" href="'+esc(c.internal)+'">'+esc(c.label)+' <span aria-hidden="true">→</span></a><div class="community-directory-sources"><span>Community resources</span>'+c.sources.map(([name,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' <span aria-hidden="true">↗</span></a>').join('')+'</div></article>').join('\n');
-const section='<section id="areas" class="section home-service-area-section community-directory" aria-labelledby="community-directory-heading"><div class="section-heading"><p class="eyebrow">Local service areas &amp; homeowner resources</p><h2 id="community-directory-heading">Yulee neighborhoods and Nassau County areas we serve</h2><p>HydroSeal provides professional paver cleaning, re-sanding, restoration and sealing throughout Yulee and surrounding Nassau County communities. Explore local services and independent HOA, community and municipal resources to check neighborhood requirements before scheduling paver maintenance.</p></div><div class="community-directory-grid">'+cards+'</div><div class="community-directory-bottom"><p>Planning a project? Review your association requirements for exterior changes, access and approved finishes where applicable. HydroSeal is an independent contractor and is not affiliated with or endorsed by the associations or public agencies listed.</p><a href="/learning-center.html">Explore the HydroSeal Learning Center →</a></div></section>';
+const cards=entries.map(c=>'<article class="community-directory-card"><img class="community-directory-photo" src="'+photos[c.key]+'" alt="" loading="lazy" decoding="async"><div class="community-directory-copy"><h3>'+esc(c.name)+'</h3><p>'+esc(c.description)+'</p><a class="community-directory-service" href="'+esc(c.internal)+'">'+esc(c.label)+' <span aria-hidden="true">→</span></a><div class="community-directory-sources"><span>Community resources</span>'+c.sources.map(([name,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' <span aria-hidden="true">↗</span></a>').join('')+'</div></div></article>').join('\n');
+const section='<section id="areas" class="section home-service-area-section community-directory" aria-labelledby="community-directory-heading"><div class="section-heading"><p class="eyebrow">Local service areas &amp; homeowner resources</p><h2 id="community-directory-heading">Yulee neighborhoods and Nassau County areas we serve</h2><p>HydroSeal provides professional paver cleaning, re-sanding, restoration and sealing throughout Yulee and surrounding Nassau County communities. Explore local services and independent HOA, community and municipal resources to check neighborhood requirements before scheduling paver maintenance.</p></div><div class="community-directory-grid">'+cards+'</div><div class="community-directory-bottom"><p>Planning a project? Review your association requirements for exterior changes, access and approved finishes where applicable. Photographs show representative paver surfaces and finishes, not verified projects in each named neighborhood. HydroSeal is an independent contractor and is not affiliated with or endorsed by the associations or public agencies listed.</p><a href="/learning-center.html">Explore the HydroSeal Learning Center →</a></div></section>';
 html=html.replace(old[0],()=>section);
 const styles=String.raw`
 <style id="community-directory-style">
@@ -45,6 +49,10 @@ body.yulee-home .community-directory-bottom{position:relative;z-index:1;margin-t
 body.yulee-home .community-directory-bottom>a{font-weight:850;color:#086da4;text-decoration:underline}
 @media(max-width:900px){body.yulee-home .community-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){body.yulee-home .community-directory-grid{grid-template-columns:1fr}body.yulee-home .community-directory-card{padding:18px}}
+body.yulee-home .community-directory-card{padding:0!important;overflow:hidden}
+body.yulee-home .community-directory-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center}
+body.yulee-home .community-directory-copy{display:flex;flex-direction:column;flex:1;padding:21px}
+@media(max-width:580px){body.yulee-home .community-directory-copy{padding:18px}}
 </style>
 `;
 html=html.replace('</head>',styles+'</head>');
@@ -63,7 +71,7 @@ html=html.replace(/(<script\s+type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/s
 if(!found)throw Error('Homepage business graph missing');
 const rendered=html.match(/<section id="areas"[^>]*>[\s\S]*?<\/section>/)[0];
 for(const c of entries){
- if(!rendered.includes('<h3>'+esc(c.name)+'</h3>')||!rendered.includes('href="'+esc(c.internal)+'"'))throw Error(c.name+': missing directory content');
+ if(!rendered.includes('src="'+photos[c.key]+'"')||!rendered.includes('<h3>'+esc(c.name)+'</h3>')||!rendered.includes('href="'+esc(c.internal)+'"'))throw Error(c.name+': missing directory content');
  if(!fs.existsSync(path.join(dir,c.internal.slice(1))))throw Error(c.name+': missing linked internal page');
  for(const [,url] of c.sources)if(!rendered.includes('href="'+esc(url)+'"'))throw Error(c.name+': missing external source');
 }

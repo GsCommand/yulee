@@ -1,0 +1,19 @@
+{
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas.html",
+      "destination": "/#areas",
+      "permanent": true
+    },
+    {
+      "source": "/del-webb-wildlight-paver-sealing.html",
+      "destination": "/wildlight-paver-sealing.html",
+      "permanent": true
+    }
+  ]
+}
