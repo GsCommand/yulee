@@ -311,5 +311,3 @@
     grid-template-columns: 1fr;
   }
 }
-
-.hspav,.hspav-card,.hspav-step,.hspav-form,.hspav-grid,.hspav-breakdown{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}.hspav-form.hspav-handoff textarea{box-sizing:border-box;min-height:145px}.hspav-form .hspav-quote-link{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;padding:10px;box-sizing:border-box;color:white!important}.hspav-contact{display:block;text-align:center;font-weight:700;color:#0f6ea8}.hspav-form [data-status]{margin:0}.hspav [data-est]{font-size:clamp(1.4rem,5vw,2.6rem);overflow-wrap:anywhere}.hspav button:focus-visible,.hspav a:focus-visible,.hspav input:focus-visible,.hspav textarea:focus-visible{outline:3px solid #086da4;outline-offset:2px}.hspav-breakdown p span{min-width:0;overflow-wrap:anywhere}.hspav-breakdown p strong{white-space:normal;text-align:right}

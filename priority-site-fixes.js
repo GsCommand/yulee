@@ -17,7 +17,7 @@ const imageFile=u=>{let p=u.replace(origin,'').split(/[?#]/)[0];if(!p.startsWith
  console.log('Homepage hero PNG '+original+' bytes -> WebP '+optimized+' bytes');
  const duplicate=path.join(dir,'yulee-wildlight-paver-sealing.webp'),canonical=path.join(dir,'images/yulee-wildlight-paver-sealing.webp');
  if(!fs.readFileSync(duplicate).equals(fs.readFileSync(canonical)))throw Error('Wildlight files are not identical');
- let variants=0,heroCount=0,mobileCount=0,calcCount=0;
+ let variants=0,heroCount=0,mobileCount=0;
  const cache=new Map();
  const files=walk(dir).filter(p=>/\.(html|css|xml|txt)$/i.test(p));
  for(const file of files){
@@ -27,14 +27,6 @@ const imageFile=u=>{let p=u.replace(origin,'').split(/[?#]/)[0];if(!p.startsWith
   if(file.endsWith('.html')){
    const name=path.relative(dir,file);
    if(h.includes('class="lc yulee-home"')){h=h.replace('</head>',mobileCss+'</head>');mobileCount++;}
-   if(h.includes('data-calculator')){
-    h=h.replace(/<script\b[^>]*src="https:\/\/cdn\.jsdelivr\.net\/gh\/GsCommand\/nocatee@[^"]+\/paver-calculator\.js"[^>]*>\s*<\/script>/gi,'');
-    if(!h.includes('src="/paver-calculator.js?v=2"'))h=h.replace('</body>','<script src="/paver-calculator.js?v=2" defer></script></body>');
-    calcCount++;
-   }
-   if(name==='index.html'){
-    h=h.replace(/<div class="y-home-actions">/,m=>m+'<a class="y-home-btn y-home-btn--white" href="#calculator">Estimate my project</a>');
-   }
    if(name==='faq.html'){
     const matches=[...h.matchAll(/<h2\b[^>]*>([^<]+)<\/h2>/g)];const groups=matches.filter(m=>!/FAQ|questions/i.test(m[1])||matches.length>2).slice(0,20);
     const seen=new Set();const links=[];
@@ -63,6 +55,6 @@ const imageFile=u=>{let p=u.replace(origin,'').split(/[?#]/)[0];if(!p.startsWith
   fs.writeFileSync(file,h);
  }
  fs.unlinkSync(png);fs.unlinkSync(duplicate);
- if(calcCount!==4||mobileCount!==12)throw Error('Unexpected calculator or mobile template count: '+calcCount+'/'+mobileCount);
- console.log('Priority fixes: '+calcCount+' locally hosted calculator pages; '+mobileCount+' responsive Learning Center and restoration pages; '+heroCount+' responsive hero tags, '+variants+' optimized hero variants; 3 downloadable checklists; deduplicated Wildlight image.');
+ if(mobileCount!==12)throw Error('Unexpected mobile template count: '+mobileCount);
+ console.log('Priority fixes: '+mobileCount+' responsive Learning Center and restoration pages; '+heroCount+' responsive hero tags, '+variants+' optimized hero variants; 3 downloadable checklists; deduplicated Wildlight image.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
