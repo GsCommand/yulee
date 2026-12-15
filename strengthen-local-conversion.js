@@ -103,7 +103,7 @@ for(const file of files){
   const link='<a href="'+route+'">Paver Stripping &amp; Restoration</a>';
   let result=m;
   if(!result.includes('href="'+route+'"'))result=result.replace('</nav>','<span aria-hidden="true"> · </span>'+link+'</nav>');
-  const resources='<div class="hs-business-identity"><div class="hs-business-links"><a href="https://www.tridentprotects.com/masterlocator" target="_blank" rel="noopener noreferrer">Trident Contractor Locator</a><span aria-hidden="true">·</span><a href="/sitemap.xml">Sitemap</a></div></div>';
+  const resources=name==='index.html'?'<div class="hs-business-identity"><div class="hs-business-links"><a href="https://www.tridentprotects.com/masterlocator" target="_blank" rel="noopener noreferrer">Trident Contractor Locator</a><span aria-hidden="true">·</span><a href="/sitemap.xml">Sitemap</a></div></div>':'';
   const identity=name==='about.html'?'<p class="hs-business-identity">YuleePaverSealing.com is a local service website operated by <a href="https://hydrosealpavers.com/">HydroSeal Paver Sealing &amp; Protection Specialists</a>, serving Northeast Florida homeowners.</p>':'';
   footerCount++;return result.replace('</footer>',identity+resources+'</footer>');
  });
@@ -115,5 +115,5 @@ for(const file of files){
  fs.writeFileSync(file,html);
 }
 const llms=path.join(dir,'llms.txt');let l=fs.readFileSync(llms,'utf8');l=l.replace('## Communities','- [Paver stripping and failed-sealer restoration]('+origin+route+'): Inspection, coating removal and compatible resealing for Nassau County homeowners.\n\n## Communities');fs.writeFileSync(llms,l);
-console.log('Local growth phase: published restoration service with calculator, '+faqs.length+' visible FAQs and Service schema; '+headingCount+' natural headings; '+priceCount+' static pricing tables; '+serviceLinks+' contextual restoration links; '+navCount+' navigation menus; '+footerCount+' simplified resource footers (business identification on About only); added house-washing Service schema.');
+console.log('Local growth phase: published restoration service with calculator, '+faqs.length+' visible FAQs and Service schema; '+headingCount+' natural headings; '+priceCount+' static pricing tables; '+serviceLinks+' contextual restoration links; '+navCount+' navigation menus; '+footerCount+' clean footers (resource links on homepage, business identification on About only); added house-washing Service schema.');
 if(priceCount!==4||headingCount<8||footerCount!==files.length||navCount!==files.length)throw Error('Local growth phase verification incomplete');
