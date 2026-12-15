@@ -17,11 +17,25 @@ const css=String.raw`
 `;
 fs.mkdirSync(path.join(dir,'learning-center'),{recursive:true});
 fs.writeFileSync(path.join(dir,'learning-center.css'),css);
-const nav='<header class="lc-header"><div class="lc-nav"><a href="/"><img src="'+logo+'" width="174" height="63" alt="HydroSeal Yulee Paver Sealing"></a><nav aria-label="Primary navigation"><a href="/">Home</a><a href="/yulee-driveway-paver-sealing.html">Driveways</a><a href="/yulee-pool-deck-paver-sealing.html">Pool decks</a><a href="/yulee-travertine-sealing.html">Travertine</a><a href="'+hub+'">Learning Center</a><a class="lc-button" href="'+quote+'">Get a quote</a></nav></div></header>';
+// Reuse the final production homepage header and its actual mobile-menu script.
+const home=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+const headerMatch=home.match(/<header class="y-home-header">[\s\S]*?<\/header>\s*<script\b[^>]*>[\s\S]*?<\/script>/i);
+if(!headerMatch)throw Error('Regular Yulee navigation not found');
+let nav=headerMatch[0].replace(/href="#calculator"/g,'href="/#calculator"');
+if(!nav.includes('href="'+hub+'"')){
+ const faq=/<a\b[^>]*href="\/faq\.html"[^>]*>[\s\S]*?<\/a>/i;
+ const about=/<a\b[^>]*href="\/about\.html"[^>]*>[\s\S]*?<\/a>/i;
+ const marker=faq.test(nav)?faq:about;
+ if(!marker.test(nav))throw Error('Missing regular About menu');
+ nav=nav.replace(marker,m=>m+'<a href="'+hub+'">Learning Center</a>');
+}
+const homeStyle=(home.match(/<style id="yulee-home-hydroseal-v2">[\s\S]*?<\/style>/i)||[])[0];
+if(!homeStyle)throw Error('Regular navigation visual style not found');
+const navStyles='<link rel="stylesheet" href="/home-hydroseal.css?v=1">'+homeStyle+'<style id="lc-regular-nav-layout">body.lc.yulee-home{background:#f4f8fb;color:#253b50}body.lc.yulee-home .y-home-header{position:relative;top:auto;left:auto;right:auto;padding:18px 0 0}body.lc.yulee-home .y-home-nav{line-height:1.25}body.lc.yulee-home .y-home-nav a{text-decoration:none}body.lc.yulee-home .y-home-logo img{height:auto}body.lc.yulee-home .y-home-quote{color:#fff}body.lc.yulee-home .y-home-call{color:var(--y-navy)}body.lc.yulee-home .y-home-mega a{color:#0b1220}body.lc.yulee-home .lc-shell{overflow:visible}@media(max-width:900px){body.lc.yulee-home .y-home-header{padding-top:10px}}</style>';
 const foot='<footer class="lc-footer"><p>HydroSeal · Yulee and Nassau County, Florida · Trident Master Certified</p><p><a href="tel:+19045375000">904-537-5000</a><a href="/about.html">About HydroSeal</a><a href="/warranty.html">Warranty</a><a href="/faq.html">FAQ</a><a href="https://hydrosealpavers.com/">HydroSeal main website</a></p></footer>';
 function page(title,desc,route,graph,body,type='article'){
  const canonical=base+route;
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="'+canonical+'"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/learning-center.css"><meta property="og:type" content="'+type+'"><meta property="og:site_name" content="Yulee Paver Sealing by HydroSeal"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+canonical+'"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(title)+'">'+schema({'@context':'https://schema.org','@graph':graph})+'</head><body class="lc">'+nav+body+foot+'</body></html>';
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="'+canonical+'"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/learning-center.css">'+navStyles+'<meta property="og:type" content="'+type+'"><meta property="og:site_name" content="Yulee Paver Sealing by HydroSeal"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+canonical+'"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(title)+'">'+schema({'@context':'https://schema.org','@graph':graph})+'</head><body class="lc yulee-home">'+nav+body+foot+'</body></html>';
 }
 function crumb(items){return {'@type':'BreadcrumbList',itemListElement:items.map(([name,route],i)=>({'@type':'ListItem',position:i+1,name,item:base+route}))};}
 function cards(gs){return gs.map(g=>'<article class="lc-card"><span class="lc-kicker">'+esc(g.category)+'</span><h2><a href="'+url(g)+'">'+esc(g.title)+'</a></h2><p>'+esc(g.description)+'</p><a href="'+url(g)+'">Read the guide →</a></article>').join('');}
@@ -105,6 +119,7 @@ for(const n of all){
  if(!canonical||canonical[1]!==canonicalOf(n))throw Error(n+': canonical mismatch '+(canonical&&canonical[1]));
  if(/service-areas\.html|del-webb-wildlight-paver-sealing\.html/.test(html))throw Error(n+': deleted URL reference');
  for(const m of html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi))JSON.parse(m[1]);
+ if(n==='learning-center.html'||n.startsWith('learning-center/')){if(!html.includes('class="y-home-header"')||!html.includes('id="yHomeMenu"')||!html.includes('href="/#calculator"')||html.includes('class="lc-header"'))throw Error(n+': regular navigation missing');}
  if(n.startsWith('learning-center/')){
    for(const m of html.matchAll(/href="(\/learning-center\/[^"#?]+)"/g))if(!fs.existsSync(path.join(dir,m[1].slice(1))))throw Error(n+': broken guide link '+m[1]);
  }
