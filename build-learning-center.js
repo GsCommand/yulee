@@ -39,6 +39,15 @@ const css=String.raw`
 .lc-hero h1,.lc-hero p,.lc-hero .lc-kicker{text-shadow:0 2px 10px rgba(0,0,0,.8)}
 @media(max-width:600px){.lc-hero{min-height:300px}.lc-hero::before{background:rgba(5,24,38,.42)}}
 @media print{.lc-hero-photo,.lc-hero::before{display:none!important}.lc-hero{min-height:0;background:#fff;color:#000}.lc-hero h1,.lc-hero p,.lc-hero .lc-kicker{text-shadow:none}.y-home-header,.yulee-standard-footer{display:none!important}}
+
+.lc-grid .lc-card{padding:0;overflow:hidden}
+.lc-card-photo-link{display:block;flex:0 0 auto;overflow:hidden;aspect-ratio:16/9;background:#e7edf2}
+.lc-card-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .25s ease}
+.lc-card-photo-link:hover .lc-card-photo{transform:scale(1.035)}
+.lc-card-photo-link:focus-visible{outline:3px solid #0f6ea8;outline-offset:-4px}
+.lc-card-copy{display:flex;flex-direction:column;flex:1;padding:24px;min-width:0}
+.lc-card-copy .lc-card-read{font-weight:800;margin-top:auto}
+@media(prefers-reduced-motion:reduce){.lc-card-photo{transition:none}}
 `;
 fs.mkdirSync(path.join(dir,'learning-center'),{recursive:true});
 fs.writeFileSync(path.join(dir,'learning-center.css'),css);
@@ -68,7 +77,8 @@ function page(title,desc,route,graph,body,type='article'){
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="'+canonical+'"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/learning-center.css">'+navStyles+footerStyles+'<meta property="og:type" content="'+type+'"><meta property="og:site_name" content="Yulee Paver Sealing by HydroSeal"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+canonical+'"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(title)+'">'+schema({'@context':'https://schema.org','@graph':graph})+'</head><body class="lc yulee-home">'+nav+body+foot+'</body></html>';
 }
 function crumb(items){return {'@type':'BreadcrumbList',itemListElement:items.map(([name,route],i)=>({'@type':'ListItem',position:i+1,name,item:base+route}))};}
-function cards(gs){return gs.map(g=>'<article class="lc-card"><span class="lc-kicker">'+esc(g.category)+'</span><h2><a href="'+url(g)+'">'+esc(g.title)+'</a></h2><p>'+esc(g.description)+'</p><a href="'+url(g)+'">Read the guide →</a></article>').join('');}
+const cardPhoto=g=>'<a class="lc-card-photo-link" href="'+url(g)+'" aria-label="'+esc('Read '+g.title)+'"><img class="lc-card-photo" src="'+heroImages[g.slug]+'" alt="" width="640" height="360" loading="lazy" decoding="async"></a>';
+function cards(gs){return gs.map(g=>'<article class="lc-card">'+cardPhoto(g)+'<div class="lc-card-copy"><span class="lc-kicker">'+esc(g.category)+'</span><h2><a href="'+url(g)+'">'+esc(g.title)+'</a></h2><p>'+esc(g.description)+'</p><a class="lc-card-read" href="'+url(g)+'">Read the guide →</a></div></article>').join('');}
 const hubDesc='Practical paver sealing guides for Yulee, Wildlight, Del Webb, Fernandina Beach and Amelia Island: cost estimates, new-home care, coastal maintenance, sand loss and warranty comparisons.';
 const hubBody='<main class="lc-shell"><nav class="lc-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Learning Center</nav><section class="lc-hero">'+heroPhoto('hub')+'<span class="lc-kicker">HydroSeal homeowner resources</span><h1>Yulee Paver Sealing Learning Center</h1><p>Make informed decisions about cleaning, joint sand, sealing and restoration. Explore practical local guides, a starting-price calculator and a printable maintenance calendar.</p></section><p class="lc-meta">Published December 15, 2026 · Guides from HydroSeal, serving Yulee and Nassau County.</p><div class="lc-grid">'+cards(guides)+'</div></main>';
 fs.writeFileSync(path.join(dir,'learning-center.html'),page('Yulee Paver Sealing Learning Center | HydroSeal',hubDesc,hub,[business,{'@type':'CollectionPage','@id':base+hub+'#webpage',url:base+hub,name:'Yulee Paver Sealing Learning Center',description:hubDesc,publisher:{'@id':business['@id']},mainEntity:{'@type':'ItemList',itemListElement:guides.map((g,i)=>({'@type':'ListItem',position:i+1,url:base+url(g),name:g.title}))}},crumb([['Home','/'],['Learning Center',hub]])],hubBody,'website'));
@@ -150,6 +160,7 @@ for(const n of all){
  if(/service-areas\.html|del-webb-wildlight-paver-sealing\.html/.test(html))throw Error(n+': deleted URL reference');
  for(const m of html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi))JSON.parse(m[1]);
  if(n==='learning-center.html'||n.startsWith('learning-center/')){const key=n==='learning-center.html'?'hub':n.slice('learning-center/'.length,-5);if(!html.includes(heroPhoto(key))||!html.includes(foot)||!html.includes(footerStyle)||html.includes('class="lc-footer"'))throw Error(n+': photo hero or regular footer missing');if(!html.includes('class="y-home-header"')||!html.includes('id="yHomeMenu"')||!html.includes('href="/#calculator"')||html.includes('class="lc-header"'))throw Error(n+': regular navigation missing');}
+ if(n==='learning-center.html'){for(const g of guides){if(!html.includes(cardPhoto(g)))throw Error(g.slug+': missing matching card image');}if((html.match(/class="lc-card-photo"/g)||[]).length!==guides.length)throw Error('Unexpected card photo count');console.log('Verified '+guides.length+' Learning Center card images match article heroes.');}
  if(n.startsWith('learning-center/')){
    for(const m of html.matchAll(/href="(\/learning-center\/[^"#?]+)"/g))if(!fs.existsSync(path.join(dir,m[1].slice(1))))throw Error(n+': broken guide link '+m[1]);
  }
