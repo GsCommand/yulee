@@ -81,7 +81,13 @@ for(const name of oldPages){
 }
 // Rebuild the sitemap from actual generated files, avoiding old/deleted entries and malformed XML.
 const oldSitemap=fs.readFileSync(path.join(__dirname,'sitemap.xml'),'utf8');
-const imageMap=new Map([...oldSitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<image:loc>([^<]+)<\/image:loc>[\s\S]*?<\/url>/g)].map(x=>[x[1],x[2]]));
+const imageMap=new Map();
+for(const entry of oldSitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)){
+ const u=entry[1].match(/<loc>([^<]+)<\/loc>/);
+ const image=entry[1].match(/<image:loc>([^<]+)<\/image:loc>/);
+ if(u&&image)imageMap.set(u[1],image[1]);
+}
+imageMap.set(base+'/learning-center/yulee-paver-sealing-projects.html',base+'/driveway-paver-resealed.webp');
 const all=fs.readdirSync(dir).filter(n=>n.endsWith('.html')).concat(guides.map(g=>url(g).slice(1)));
 const canonicalOf=n=>base+(n==='index.html'?'/':'/'+n);
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+all.map(n=>{
@@ -91,8 +97,7 @@ const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www
 }).join('\n')+'\n</urlset>\n';
 fs.writeFileSync(path.join(dir,'sitemap.xml'),sitemap);
 const llmsPath=path.join(dir,'llms.txt');
-let llms=fs.readFileSync(llmsPath,'utf8').replace(/,\s*house washing and roof washing/gi,', and house washing').replace(/^\s*-\s*\[Roof Washing[^\n]*\n/gim,'').replace(/,\s*roof washing\b/gi,'');
-llms+='\n## Learning Center and homeowner resources\n- [Learning Center]('+base+hub+'): Original guides for homeowners in Yulee and Nassau County.\n'+guides.map(g=>'- ['+g.title+']('+base+url(g)+'): '+g.description).join('\n')+'\n';
+let llms='# Yulee Paver Sealing by HydroSeal\n\n> HydroSeal is a Northeast Florida paver restoration and protection business serving Yulee and Nassau County. This website is its local homeowner resource and service website, not a separate business.\n\nBusiness: HydroSeal\nMain website: https://hydrosealpavers.com/\nLocal website: '+base+'/\nPhone: 904-537-5000\nEmail: info@hydrosealpavers.com\nCertification: Trident Master Certified\nPublished starting prices: concrete and brick pavers $1.50 per square foot; travertine and natural stone $1.60 per square foot. Project-specific terms apply.\nWarranty: qualifying residential projects include a written two-year workmanship and coating-adhesion warranty, subject to exclusions and written terms.\nService coverage: Yulee, Wildlight (including Del Webb Wildlight), Fernandina Beach, Amelia Island and surrounding Nassau County communities. No separate local storefront is claimed.\n\n## Services\n- [Yulee paver sealing]('+base+'/): Service overview and starting prices.\n- [Driveway sealing]('+base+'/yulee-driveway-paver-sealing.html): Cleaning, joint restoration and sealing.\n- [Pool deck sealing]('+base+'/yulee-pool-deck-paver-sealing.html): Paver pool decks, patios and lanais.\n- [Travertine sealing]('+base+'/yulee-travertine-sealing.html): Surface-specific natural stone care.\n- [Pressure washing]('+base+'/pressure-washing.html): Exterior hard surface cleaning.\n- [House washing]('+base+'/yulee-house-washing.html): Lower-pressure exterior cleaning.\n\n## Communities\n- [Wildlight]('+base+'/wildlight-paver-sealing.html): Includes Del Webb Wildlight.\n- [Fernandina Beach]('+base+'/fernandina-beach-paver-sealing.html)\n- [Amelia Island]('+base+'/amelia-island-paver-sealing.html)\n\n## Company information\n- [About HydroSeal]('+base+'/about.html)\n- [Written warranty]('+base+'/warranty.html)\n- [Homeowner FAQ]('+base+'/faq.html)\n\n## Learning Center and homeowner resources\n- [Learning Center]('+base+hub+'): Practical homeowner guides, tools and project gallery.\n'+guides.map(g=>'- ['+g.title+']('+base+url(g)+'): '+g.description).join('\n')+'\n\n## Crawling\nXML sitemap: '+base+'/sitemap.xml\nRobots: '+base+'/robots.txt\n';
 fs.writeFileSync(llmsPath,llms);
 for(const n of all){
  const html=fs.readFileSync(path.join(dir,n),'utf8');
