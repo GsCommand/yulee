@@ -40,29 +40,69 @@
 }
 </script>
 <style id="yulee-warranty-styles">
-body.y-shared-top.yw-page{background:#f7fafc;color:#0b1220}
+body.y-shared-top.yw-page{background:#f4f8fb;color:#0b1220}
 body.yw-page .ys-header{position:relative;top:auto;left:auto;right:auto;padding-top:18px}
-body.yw-page .yw-wrap{width:min(920px,calc(100% - 40px));margin:34px auto 84px}
-body.yw-page .yw-crumb{margin:0 0 24px;color:#6a7785;font-size:14px}
+body.yw-page .yw-wrap{width:min(1180px,calc(100% - 40px));margin:26px auto 70px}
+body.yw-page .yw-crumb{margin:0 0 20px;color:#64778a;font-size:14px}
 body.yw-page .yw-crumb a{color:#0f6ea8;text-decoration:none;font-weight:750}
-body.yw-page .yw-article{background:#fff;border:1px solid #e1e8ed;border-radius:24px;padding:42px 46px;box-shadow:0 14px 38px rgba(11,45,74,.06)}
-body.yw-page .yw-kicker{margin:0 0 9px;color:#0f6ea8;font-size:12px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
-body.yw-page h1{margin:0 0 14px;color:#0b2d4a;font-family:"Arial Black",Arial,sans-serif;font-size:clamp(34px,4.2vw,48px);line-height:1.04;letter-spacing:-1px}
-body.yw-page .yw-lead{margin:0 0 28px;color:#526273;font-size:17px;line-height:1.72}
-body.yw-page .yw-rule{height:1px;background:#e4eaee;margin:28px 0}
-body.yw-page h2{margin:28px 0 9px;color:#0b2d4a;font-family:"Arial Black",Arial,sans-serif;font-size:24px;line-height:1.15}
-body.yw-page p,body.yw-page li{color:#4f6070;font-size:16px;line-height:1.72}
+body.yw-page .yw-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:30px;background:#0b2d4a;color:#fff;min-height:420px;display:flex;align-items:center}
+body.yw-page .yw-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+body.yw-page .yw-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,25,42,.78),rgba(5,25,42,.58) 58%,rgba(5,25,42,.2))}
+body.yw-page .yw-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.42fr);gap:clamp(22px,4vw,48px);align-items:center;width:100%;padding:clamp(28px,5vw,58px)}
+body.yw-page .yw-kicker{margin:0 0 10px;color:#0f6ea8;font-size:12px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
+body.yw-page .yw-hero .yw-kicker{color:#a7e8ff}
+body.yw-page h1{margin:0 0 14px;color:#fff;font-family:"Arial Black",Arial,sans-serif;font-size:clamp(35px,4.6vw,62px);line-height:1.05;letter-spacing:-1.3px;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+body.yw-page .yw-hero-tagline{font-size:clamp(19px,2.4vw,25px);font-weight:800;color:#fff;margin:0 0 12px}
+body.yw-page .yw-hero .yw-lead{margin:0;color:#f3f8fb;font-size:16px;line-height:1.7;max-width:680px}
+body.yw-page .yw-badge{background:#fff;border:1px solid #e4edf3;border-radius:22px;padding:22px;text-align:center;box-shadow:0 16px 38px rgba(0,0,0,.18)}
+body.yw-page .yw-badge img{display:block;width:100%;height:auto;max-width:320px;margin:0 auto 16px;object-fit:contain}
+body.yw-page .yw-badge p{color:#0b2d4a;font-weight:850;margin:0 0 4px;font-size:16px}
+body.yw-page .yw-badge small{color:#607285;font-size:12px}
+body.yw-page .yw-highlights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 46px}
+body.yw-page .yw-highlight{background:#fff;border:1px solid #dce5ea;border-radius:18px;padding:22px;min-width:0}
+body.yw-page .yw-mini{display:block;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#0f6ea8;margin-bottom:8px}
+body.yw-page .yw-highlight strong{display:block;font-size:clamp(18px,1.8vw,23px);line-height:1.15;color:#0b2d4a;margin-bottom:10px}
+body.yw-page .yw-highlight p{font-size:14px;margin:0}
+body.yw-page .yw-section-title{margin:0 0 20px;scroll-margin-top:100px}
+body.yw-page .yw-section-title h2{margin:0 0 10px;font-size:clamp(27px,3.5vw,42px)}
+body.yw-page h2,body.yw-page h3{color:#0b2d4a;font-family:"Arial Black",Arial,sans-serif;line-height:1.15;letter-spacing:-.45px}
+body.yw-page h2{font-size:25px;margin:0 0 14px}
+body.yw-page h3{font-size:18px;margin:0 0 10px}
+body.yw-page p,body.yw-page li{color:#4f6070;font-size:16px;line-height:1.7}
 body.yw-page p{margin:0 0 14px}
-body.yw-page ul{margin:10px 0 18px;padding-left:22px}
-body.yw-page li+li{margin-top:7px}
-body.yw-page strong{color:#24384a}
-body.yw-page .yw-note{margin-top:26px;padding:18px 20px;border-left:4px solid #39bfea;background:#f1f9fc;border-radius:0 14px 14px 0}
+body.yw-page .yw-coverage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+body.yw-page .yw-card{background:#fff;border:1px solid #dce5ea;border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:0 8px 24px rgba(11,45,74,.04)}
+body.yw-page .yw-card--covered{border-top:4px solid #1685b8}
+body.yw-page .yw-card--excluded{border-top:4px solid #9baaba}
+body.yw-page .yw-status{display:inline-flex;gap:7px;align-items:center;margin:0 0 16px;color:#0f6ea8;font-size:12px;font-weight:850;letter-spacing:.7px;text-transform:uppercase}
+body.yw-page .yw-card--excluded .yw-status{color:#52677a}
+body.yw-page .yw-status svg{width:20px;height:20px}
+body.yw-page .yw-exclusions{margin:0;padding:0;list-style:none}
+body.yw-page .yw-exclusions li{position:relative;padding-left:17px;margin:8px 0;font-size:15px}
+body.yw-page .yw-exclusions li:before{content:"";position:absolute;left:0;top:.75em;width:6px;height:6px;border-radius:50%;background:#9baaba}
+body.yw-page .yw-terms{margin:46px 0}
+body.yw-page .yw-terms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+body.yw-page .yw-terms-grid .yw-card{padding:23px}
+body.yw-page .yw-step-number{display:inline-flex;align-items:center;justify-content:center;background:#e7f5fb;color:#0f6ea8;width:42px;height:42px;border-radius:12px;font-weight:900;margin:0 0 14px;font-size:17px}
+body.yw-page .yw-terms-grid p{font-size:15px;margin:0}
+body.yw-page .yw-care-link{margin:17px 0 0}
+body.yw-page .yw-care-link a,body.yw-page .yw-service a:not(.yw-btn){color:#0f6ea8;text-decoration:underline;text-underline-offset:3px;font-weight:750}
+body.yw-page .yw-service{padding:clamp(24px,4vw,44px);border-radius:26px;border:1px solid #cde4f0;background:#eaf5fb;scroll-margin-top:100px}
+body.yw-page .yw-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+body.yw-page .yw-service-grid article{background:white;border:1px solid #dce5ea;border-radius:18px;padding:22px}
+body.yw-page .yw-service-grid p{font-size:15px;margin:0}
+body.yw-page .yw-note{margin-top:20px;padding:18px 22px;border-left:4px solid #39bfea;background:#fff;border-radius:0 14px 14px 0}
 body.yw-page .yw-note p{margin:0;font-size:14px}
-body.yw-page .yw-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-body.yw-page .yw-btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;border-radius:30px;text-decoration:none;text-transform:uppercase;font-weight:950;letter-spacing:.8px}
-body.yw-page .yw-btn--blue{background:#39bfea;color:#fff;box-shadow:0 10px 24px rgba(57,191,234,.25)}
-body.yw-page .yw-btn--white{background:#fff;color:#0b2d4a;border:1px solid #dce5ea}
-@media(max-width:700px){body.yw-page .ys-header{padding-top:10px}body.yw-page .yw-wrap{width:calc(100% - 24px);margin-top:24px}body.yw-page .yw-article{padding:28px 22px;border-radius:20px}body.yw-page h2{font-size:22px}}
+body.yw-page .yw-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+body.yw-page .yw-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:28px;text-decoration:none;font-size:13px;font-weight:850;line-height:1.35}
+body.yw-page .yw-btn--blue{background:#0876ab;color:#fff;box-shadow:0 10px 24px rgba(0,91,144,.15)}
+body.yw-page .yw-btn--light{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.65)}
+body.yw-page .yw-btn--white{background:#fff;color:#0b2d4a;border:1px solid #cbdbe6}
+body.yw-page .yw-btn:focus-visible{outline:3px solid #39bfea;outline-offset:3px}
+@media(max-width:960px){body.yw-page .yw-highlights,body.yw-page .yw-terms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.yw-page .yw-hero-inner{grid-template-columns:minmax(0,1fr) minmax(210px,.4fr)}}
+@media(max-width:700px){body.yw-page .ys-header{padding-top:10px}body.yw-page .yw-wrap{width:calc(100% - 24px);margin-top:20px}body.yw-page .yw-hero{border-radius:22px}body.yw-page .yw-hero-inner{grid-template-columns:1fr;padding:28px 22px}body.yw-page .yw-hero:before{background:rgba(5,25,42,.68)}body.yw-page .yw-badge{max-width:320px;padding:16px}body.yw-page .yw-coverage-grid,body.yw-page .yw-service-grid{grid-template-columns:1fr}body.yw-page .yw-highlight{padding:16px}body.yw-page .yw-terms-grid .yw-card{padding:18px}body.yw-page .yw-section-title h2{font-size:28px}}
+@media(max-width:380px){body.yw-page .yw-highlights,body.yw-page .yw-terms-grid{grid-template-columns:1fr}}
+@media print{body.yw-page .ys-header,body.yw-page .site-footer,body.yw-page .mobile-contactbar,body.yw-page .yw-actions,body.yw-page .yw-hero-photo{display:none!important}body.yw-page .yw-wrap{width:100%;margin:0}body.yw-page .yw-hero{background:white;min-height:0;color:black}body.yw-page .yw-hero:before{display:none}body.yw-page .yw-hero h1,body.yw-page .yw-hero p{color:#0b2d4a;text-shadow:none}body.yw-page .yw-card,body.yw-page .yw-highlight{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
 <body class="y-shared-top yw-page">
@@ -94,35 +134,69 @@ body.yw-page .yw-btn--white{background:#fff;color:#0b2d4a;border:1px solid #dce5
 
 <main class="yw-wrap">
   <nav class="yw-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Warranty</nav>
-  <article class="yw-article">
-    <p class="yw-kicker">HydroSeal · Yulee &amp; Nassau County</p>
-    <h1>Paver Sealing Warranty &amp; Promise</h1>
-    <p class="yw-lead">HydroSeal stands behind qualifying residential paver sealing work with a written 2-year workmanship and coating-adhesion warranty. The goal is simple: do the job correctly, explain the limits clearly, and take care of covered problems fairly.</p>
-
-    <div class="yw-rule"></div>
-
-    <h2>What the warranty covers</h2>
-    <p>Coverage applies to the <strong>treated surface</strong> and to qualifying workmanship or coating-adhesion issues related to HydroSeal's sealing service. The coverage period is <strong>2 years from the job completion date</strong> shown on your invoice or service record.</p>
-    <p>If a covered problem is confirmed, the remedy is inspection and repair or re-sealing of the affected covered area. The warranty does not provide cash refunds, and an exact color or gloss match cannot always be guaranteed when only part of an older surface is repaired.</p>
-
-    <h2>Important warranty terms</h2>
-    <ul>
-      <li>The warranty applies only to surfaces treated by HydroSeal.</li>
-      <li>It covers coating adhesion, not the structural integrity of the pavers, base or underlying substrate.</li>
-      <li>Normal residential use and reasonable maintenance are required. Do not pressure wash or use harsh chemical cleaners on a sealed surface after service.</li>
-      <li>The warranty is tied to the serviced property and may be transferred once during the coverage period with written notice.</li>
-    </ul>
-
-    <h2>What is not covered</h2>
-    <p>The warranty does not cover normal wear, tire marks, scuffs or gradual fading; damage from vehicles, heavy equipment or furniture; drainage problems, standing water, base failure, settling or paver movement; efflorescence or moisture conditions outside HydroSeal's control; chemical exposure; pressure washing or aggressive cleaning after service; storms, flooding or other extreme weather; or work and alterations performed by others after our service.</p>
-
-    <h2>How to request warranty service</h2>
-    <p>If you believe there is a covered issue, call HydroSeal at <a href="tel:+19045375000">904.537.5000</a>. Please provide your name, service address, approximate service date and 2–4 photos of the affected area. We will arrange a free inspection and explain what we found and what happens next.</p>
-
-    <div class="yw-note"><p><strong>Final coverage:</strong> Your written service agreement and invoice control the final warranty terms. Commercial properties and specialty applications may have different coverage.</p></div>
-
-    <div class="yw-actions"><a class="yw-btn yw-btn--blue" href="tel:+19045375000">Call 904.537.5000</a><a class="yw-btn yw-btn--white" href="https://hydrosealpavers.com/get-a-quote">Request a Quote</a></div>
-  </article>
+  <section class="yw-hero" aria-labelledby="yw-title">
+    <img class="yw-hero-photo" src="/yulee-sealing-pavers-header.png" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+    <div class="yw-hero-inner">
+      <div class="yw-hero-copy">
+        <p class="yw-kicker">HydroSeal · Yulee &amp; Nassau County</p>
+        <h1 id="yw-title">Paver Sealing Warranty &amp; Promise</h1>
+        <p class="yw-hero-tagline">2 years. Written coverage. Clear terms.</p>
+        <p class="yw-lead">HydroSeal stands behind qualifying residential paver sealing work with a written 2-year workmanship and coating-adhesion warranty. The goal is simple: do the job correctly, explain the limits clearly, and take care of covered problems fairly.</p>
+        <div class="yw-actions"><a class="yw-btn yw-btn--blue" href="#coverage">Explore warranty coverage</a><a class="yw-btn yw-btn--light" href="#warranty-service">Request warranty service</a></div>
+      </div>
+      <div class="yw-badge"><img src="/images/hydroseal-2-year-warranty.png" width="1240" height="552" alt="HydroSeal 2-year warranty"><p>Workmanship &amp; coating adhesion</p><small>Qualifying residential sealing projects</small></div>
+    </div>
+  </section>
+  <section class="yw-highlights" aria-label="Warranty at a glance">
+    <div class="yw-highlight"><span class="yw-mini">Coverage period</span><strong>2 years</strong><p>From the completion date on your invoice or service record.</p></div>
+    <div class="yw-highlight"><span class="yw-mini">Coverage type</span><strong>Workmanship &amp; adhesion</strong><p>Qualifying issues with HydroSeal's sealing service.</p></div>
+    <div class="yw-highlight"><span class="yw-mini">Warranty service</span><strong>Free inspection</strong><p>Contact us to have a suspected covered issue assessed.</p></div>
+    <div class="yw-highlight"><span class="yw-mini">Transferability</span><strong>One transfer</strong><p>During the coverage period, with written notice.</p></div>
+  </section>
+  <div class="yw-section-title" id="coverage"><p class="yw-kicker">Understand your protection</p><h2>What is covered — and what is not</h2><p>Clear expectations before the project starts, and a written process if a covered issue arises.</p></div>
+  <div class="yw-coverage-grid">
+    <article class="yw-card yw-card--covered">
+      <span class="yw-status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg> Qualifying coverage</span>
+      <h2>What the warranty covers</h2>
+      <p>Coverage applies to the <strong>treated surface</strong> and to qualifying workmanship or coating-adhesion issues related to HydroSeal's sealing service. The coverage period is <strong>2 years from the job completion date</strong> shown on your invoice or service record.</p>
+      <h3>How covered issues are resolved</h3>
+      <p>If a covered problem is confirmed, the remedy is inspection and repair or re-sealing of the affected covered area. The warranty does not provide cash refunds, and an exact color or gloss match cannot always be guaranteed when only part of an older surface is repaired.</p>
+    </article>
+    <article class="yw-card yw-card--excluded">
+      <span class="yw-status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg> Coverage exclusions</span>
+      <h2>What is not covered</h2>
+      <p>The warranty does not cover:</p>
+      <ul class="yw-exclusions">
+        <li>Normal wear, tire marks, scuffs or gradual fading.</li>
+        <li>Damage from vehicles, heavy equipment or furniture.</li>
+        <li>Drainage problems, standing water, base failure, settling or paver movement.</li>
+        <li>Efflorescence or moisture conditions outside HydroSeal's control.</li>
+        <li>Chemical exposure, pressure washing or aggressive cleaning after service.</li>
+        <li>Storms, flooding or other extreme weather.</li>
+        <li>Work and alterations performed by others after our service.</li>
+      </ul>
+    </article>
+  </div>
+  <section class="yw-terms" aria-labelledby="yw-terms-title">
+    <div class="yw-section-title"><p class="yw-kicker">Important warranty terms</p><h2 id="yw-terms-title">Protect your coverage</h2></div>
+    <div class="yw-terms-grid">
+      <article class="yw-card"><span class="yw-step-number">01</span><h3>Treated surfaces only</h3><p>The warranty applies only to surfaces treated by HydroSeal.</p></article>
+      <article class="yw-card"><span class="yw-step-number">02</span><h3>Coating, not structure</h3><p>It covers coating adhesion, not the structural integrity of the pavers, base or underlying substrate.</p></article>
+      <article class="yw-card"><span class="yw-step-number">03</span><h3>Proper maintenance</h3><p>Normal residential use and reasonable maintenance are required. Do not pressure wash or use harsh chemical cleaners on a sealed surface after service.</p></article>
+      <article class="yw-card"><span class="yw-step-number">04</span><h3>Property transfer</h3><p>The warranty is tied to the serviced property and may be transferred once during the coverage period with written notice.</p></article>
+    </div>
+    <p class="yw-care-link">Keep your surfaces in good condition with our <a href="/learning-center/yulee-paver-maintenance-calendar.html">annual paver maintenance calendar</a>.</p>
+  </section>
+  <section class="yw-service" id="warranty-service" aria-labelledby="yw-service-title">
+    <div class="yw-section-title"><p class="yw-kicker">We're here to help</p><h2 id="yw-service-title">How to request warranty service</h2><p>If you believe there is a covered issue, call HydroSeal at <a href="tel:+19045375000">904.537.5000</a>.</p></div>
+    <div class="yw-service-grid">
+      <article><span class="yw-step-number">1</span><h3>Gather your information</h3><p>Have your name, service address and approximate service date ready.</p></article>
+      <article><span class="yw-step-number">2</span><h3>Document the affected area</h3><p>Provide 2–4 photos of the affected area, including a close-up and a wider view.</p></article>
+      <article><span class="yw-step-number">3</span><h3>Arrange an inspection</h3><p>We will arrange a free inspection and explain what we found and what happens next.</p></article>
+    </div>
+    <div class="yw-actions"><a class="yw-btn yw-btn--blue" href="tel:+19045375000">Call 904.537.5000</a><a class="yw-btn yw-btn--white" href="sms:+19045375000">Text HydroSeal</a><a class="yw-btn yw-btn--white" href="https://hydrosealpavers.com/get-a-quote">Request a Quote</a></div>
+  </section>
+  <div class="yw-note"><p><strong>Final coverage:</strong> Your written service agreement and invoice control the final warranty terms. Commercial properties and specialty applications may have different coverage.</p></div>
 </main>
 
 <div class="mobile-contactbar"><a class="mobile-callbar-btn" href="tel:+19045375000">📞 Call</a><a class="mobile-callbar-btn" href="sms:+19045375000">💬 Text</a></div>
