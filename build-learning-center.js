@@ -107,18 +107,14 @@ for(const g of guides){
  fs.writeFileSync(path.join(dir,route.slice(1)),page(g.title+' | HydroSeal',g.description,route,[business,article,crumb([['Home','/'],['Learning Center',hub],[g.title,route]])],body));
 }
 const mapping={
- 'index.html':['yulee-paver-sealing-cost-2027','wildlight-new-home-paver-maintenance','yulee-paver-maintenance-calendar'],
  'yulee-driveway-paver-sealing.html':['yulee-paver-sealing-cost-2027','nassau-county-paver-joint-sand-loss','yulee-paver-sealing-projects'],
  'yulee-pool-deck-paver-sealing.html':['yulee-paver-sealing-cost-2027','yulee-paver-maintenance-calendar','paver-sealer-failure-guide'],
  'yulee-travertine-sealing.html':['amelia-island-coastal-paver-protection','paver-sealer-failure-guide','yulee-paver-sealing-cost-2027'],
  'wildlight-paver-sealing.html':['wildlight-new-home-paver-maintenance','del-webb-wildlight-paver-maintenance','new-paver-sealing-timing'],
  'fernandina-beach-paver-sealing.html':['amelia-island-coastal-paver-protection','nassau-county-paver-joint-sand-loss','yulee-paver-maintenance-calendar'],
  'amelia-island-paver-sealing.html':['amelia-island-coastal-paver-protection','paver-sealer-failure-guide','yulee-paver-maintenance-calendar'],
- 'pressure-washing.html':['nassau-county-paver-joint-sand-loss','yulee-paver-maintenance-calendar'],
- 'yulee-house-washing.html':['yulee-paver-maintenance-calendar','wildlight-new-home-paver-maintenance'],
- 'warranty.html':['paver-sealing-warranty-comparison','paver-sealer-failure-guide'],
- 'about.html':['yulee-paver-sealing-projects','paver-sealing-warranty-comparison'],
- 'faq.html':['new-paver-sealing-timing','paver-sealer-failure-guide','yulee-paver-sealing-cost-2027']
+ 'pressure-washing.html':['nassau-county-paver-joint-sand-loss','yulee-paver-maintenance-calendar','paver-sealer-failure-guide'],
+ 'yulee-house-washing.html':['yulee-paver-maintenance-calendar','wildlight-new-home-paver-maintenance','amelia-island-coastal-paver-protection']
 };
 const resourceStyle='<style id="lc-inline-resources">.lc-inline-resources{box-sizing:border-box;width:min(1180px,calc(100% - 40px));margin:36px auto;padding:28px;border:1px solid #dce6ed;background:#f4f9fc;border-radius:24px}.lc-inline-resources h2{font-size:clamp(23px,3vw,32px);line-height:1.15;color:#0b2d4a;margin:8px 0 16px}.lc-inline-resources .lc-inline-label{font-size:12px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#0f6ea8}.lc-inline-resources ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lc-inline-resources li{background:white;border:1px solid #dce6ed;border-radius:13px;padding:12px}.lc-inline-resources a{color:#0f6ea8;font-weight:800;text-decoration:underline;text-underline-offset:3px}.lc-inline-resources li a{display:block}.lc-inline-resources .lc-inline-all{display:inline-block;margin-top:14px}@media(max-width:700px){.lc-inline-resources ul{grid-template-columns:1fr}.lc-inline-resources{width:calc(100% - 24px);padding:20px}}</style>';
 const areaResourceStyle='<style id="lc-area-resources-style">.lc-inline-resources.lc-area-resources{box-sizing:border-box;width:min(1180px,calc(100% - 40px));margin:36px auto;padding:28px;background:#f4f9fc;border:1px solid #dce6ed;border-radius:24px}.location-article .lc-inline-resources.lc-area-resources{width:100%;margin:0}.lc-inline-resources.lc-area-resources ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 0;padding:0;list-style:none}.lc-inline-resources.lc-area-resources li.lc-inline-card{padding:0;margin:0;min-width:0;overflow:hidden;background:#fff;border:1px solid #dce6ed;border-radius:20px}.lc-inline-resources .lc-inline-card-link{display:flex;flex-direction:column;height:100%;color:#0b2d4a;text-decoration:none!important}.lc-inline-card-link img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:0}.lc-inline-card-copy{display:flex;flex-direction:column;flex:1;padding:20px;min-width:0}.lc-inline-category{font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#0f6ea8}.lc-inline-resources .lc-inline-card-copy h3{font-family:Arial,sans-serif;font-size:clamp(18px,2vw,23px);font-weight:850;line-height:1.2;color:#0b2d4a;margin:10px 0}.lc-inline-resources .lc-inline-card-copy p{font-size:14px;line-height:1.6;color:#51677b;font-weight:400;margin:0 0 16px}.lc-inline-read{display:block;margin-top:auto;color:#0f6ea8;font-size:14px;font-weight:800}.lc-inline-card-link:hover .lc-inline-read{text-decoration:underline}.lc-inline-card-link:focus-visible{outline:3px solid #0f6ea8;outline-offset:-4px}@media(max-width:760px){.lc-inline-resources.lc-area-resources{width:calc(100% - 24px);padding:20px}.lc-inline-resources.lc-area-resources ul{grid-template-columns:1fr}}</style>';
@@ -139,7 +135,7 @@ for(const name of oldPages){
  html=html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/i,f=>f.includes('href="'+hub+'"')?f:f.replace(/<\/nav>/i,navlink+'</nav>'));
  const slugs=mapping[name];
  if(slugs){
-   const areaCards=['wildlight-paver-sealing.html','fernandina-beach-paver-sealing.html','amelia-island-paver-sealing.html'].includes(name);
+   const areaCards=true;
    const items=slugs.map(s=>{const g=bySlug.get(s);
      if(!areaCards)return '<li><a href="'+url(g)+'">'+esc(g.title)+'</a></li>';
      return '<li class="lc-inline-card"><a class="lc-inline-card-link" href="'+url(g)+'"><img src="'+heroImages[g.slug]+'" alt="" width="640" height="360" loading="lazy" decoding="async"><div class="lc-inline-card-copy"><span class="lc-inline-category">'+esc(g.category)+'</span><h3>'+esc(g.title)+'</h3><p>'+esc(g.description)+'</p><span class="lc-inline-read">Read the guide →</span></div></a></li>';
@@ -193,4 +189,14 @@ for(const n of all){
    for(const m of html.matchAll(/href="(\/learning-center\/[^"#?]+)"/g))if(!fs.existsSync(path.join(dir,m[1].slice(1))))throw Error(n+': broken guide link '+m[1]);
  }
 }
+for(const n of oldPages){
+ const html=fs.readFileSync(path.join(dir,n),'utf8');
+ const blocks=[...html.matchAll(/<section class="lc-inline-resources(?: lc-area-resources)?"[^>]*>[\s\S]*?<\/section>/g)];
+ if(mapping[n]){
+  if(blocks.length!==1||!blocks[0][0].includes('lc-area-resources')||(blocks[0][0].match(/class="lc-inline-card"/g)||[]).length!==3)throw Error(n+': expected exactly one three-card guide section');
+  const faq=/<section\b[^>]*class="[^"]*\bfaq-section\b[^"]*"[^>]*>/i.exec(html);
+  if(!faq||blocks[0].index+blocks[0][0].length>faq.index||html.slice(blocks[0].index+blocks[0][0].length,faq.index).trim())throw Error(n+': guide cards must directly precede FAQ');
+ }else if(blocks.length)throw Error(n+': obsolete guide section remains');
+}
+console.log('Verified three photo guide cards directly above FAQs on '+Object.keys(mapping).length+' service and service-area pages; removed text-only sections from other pages.');
 console.log('Learning Center verified: '+guides.length+' guides, '+all.length+' canonical sitemap URLs, linked resources and valid JSON-LD.');
