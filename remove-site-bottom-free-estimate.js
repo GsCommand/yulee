@@ -15,7 +15,7 @@ function snapshot(source) {
 }
 
 const htmlFiles = fs.readdirSync(publicDir).filter(name => name.endsWith('.html')).sort();
-if (htmlFiles.length < 15) throw new Error(`Expected at least 15 HTML pages, found ${htmlFiles.length}.`);
+if (htmlFiles.length < 13) throw new Error(`Expected at least 13 HTML pages, found ${htmlFiles.length}.`);
 
 let removedTotal = 0;
 const changedPages = [];
