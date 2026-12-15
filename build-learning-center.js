@@ -16,7 +16,7 @@ const heroImages={
  'hub':'/yulee-sealing-pavers-header.png',
  'yulee-paver-sealing-cost-2027':'/images/yulee-driveway-paver-sealing.webp',
  'wildlight-new-home-paver-maintenance':'/images/yulee-wildlight-paver-sealing.webp',
- 'new-paver-sealing-timing':'/yulee-paver-sealing.webp',
+ 'new-paver-sealing-timing':'/yulee-sealing-pavers-header.png',
  'yulee-paver-sealing-projects':'/driveway-paver-resealed.webp',
  'del-webb-wildlight-paver-maintenance':'/yulee-wildlight-paver-sealing.webp',
  'amelia-island-coastal-paver-protection':'/yulee-paver-pool-deck-sealing.jpg',
