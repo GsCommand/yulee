@@ -35,9 +35,9 @@ const css=String.raw`
 
 .lc-hero{position:relative;isolation:isolate;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;background:#233849}
 .lc-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
-.lc-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,24,38,.83),rgba(5,24,38,.66) 65%,rgba(5,24,38,.43));pointer-events:none}
-.lc-hero h1,.lc-hero p,.lc-hero .lc-kicker{text-shadow:0 2px 10px rgba(0,0,0,.55)}
-@media(max-width:600px){.lc-hero{min-height:300px}.lc-hero::before{background:rgba(5,24,38,.69)}}
+.lc-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,24,38,.55),rgba(5,24,38,.35) 65%,rgba(5,24,38,.18));pointer-events:none}
+.lc-hero h1,.lc-hero p,.lc-hero .lc-kicker{text-shadow:0 2px 10px rgba(0,0,0,.8)}
+@media(max-width:600px){.lc-hero{min-height:300px}.lc-hero::before{background:rgba(5,24,38,.42)}}
 @media print{.lc-hero-photo,.lc-hero::before{display:none!important}.lc-hero{min-height:0;background:#fff;color:#000}.lc-hero h1,.lc-hero p,.lc-hero .lc-kicker{text-shadow:none}.y-home-header,.yulee-standard-footer{display:none!important}}
 `;
 fs.mkdirSync(path.join(dir,'learning-center'),{recursive:true});
