@@ -51,7 +51,7 @@ async function dimensions(f){if(!assetCache.has(f))assetCache.set(f,sharp(f).met
    }
   }
   const hero=getHero(html),src=hero?sourceOf(hero):'';
-  const image=src&&localFile(src)?urlFor(src):origin+'/yulee-sealing-pavers-header.png';
+  const image=src&&localFile(src)?urlFor(src):origin+'/yulee-sealing-pavers-header.webp';
   html=setMeta(html,'og:image',image);
   html=setMeta(html,'twitter:image',image,'name');
   html=setMeta(html,'twitter:card','summary_large_image','name');
@@ -60,7 +60,7 @@ async function dimensions(f){if(!assetCache.has(f))assetCache.set(f,sharp(f).met
   html=html.replace(/<meta\b[^>]*property="og:image:alt"[^>]*>/gi,'');
   if(src&&localFile(src)){
    html=html.replace(/<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="image")[^>]*>/gi,'');
-   html=html.replace('</head>','<link rel="preload" as="image" href="'+esc(src)+'" fetchpriority="high"></head>');
+   const ss=hero?.match(/\bsrcset="([^"]+)"/)?.[1],sizes=hero?.match(/\bsizes="([^"]+)"/)?.[1];html=html.replace('</head>','<link rel="preload" as="image" href="'+esc(src)+'"'+(ss?' imagesrcset="'+esc(ss)+'" imagesizes="'+esc(sizes||'100vw')+'"':'')+' fetchpriority="high"></head>');
   }
   html=html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi,(m,a,raw,z)=>{
    const obj=JSON.parse(raw),graph=obj['@graph']||[obj];

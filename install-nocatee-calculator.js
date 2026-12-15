@@ -1,7 +1,7 @@
 const fs = require('fs');
 
-const NOCATEE_COMMIT = 'b7613b8d30c8954ddca7703fb5ea61651cca4b72';
-const NOCATEE_SCRIPT = `https://cdn.jsdelivr.net/gh/GsCommand/nocatee@${NOCATEE_COMMIT}/paver-calculator.js`;
+
+const NOCATEE_SCRIPT = '/paver-calculator.js?v=2';
 const CALC_CSS = '/nocatee-calculator.css?v=1';
 const TARGETS = [
   'public/index.html',
@@ -68,4 +68,4 @@ for (const file of TARGETS) {
   console.log(`Installed current Nocatee calculator in ${file}`);
 }
 
-console.log('Nocatee calculator restored to the same four Yulee locations. Submission endpoint is inherited directly from the pinned Nocatee runtime.');
+console.log('Nocatee calculator restored to the same four Yulee locations. Local calculator uses a verified quote-form handoff and does not collect or transmit contact data.');
